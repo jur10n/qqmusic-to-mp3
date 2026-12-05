@@ -14,7 +14,7 @@ bin/*.exe filter=lfs diff=lfs merge=lfs -text
 ```bash
 # Windows: https://git-lfs.com 或 winget install GitHub.GitLFS
 git lfs install
-git clone https://github.com/jur10n/qqmusic-to-mp3-toolkit.git
+git clone https://github.com/jur10n/qqmusic-to-mp3.git
 ```
 
 ## 克隆后如果 bin/ 里是几行文本

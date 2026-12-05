@@ -36,9 +36,12 @@ QQ 音乐新版下载的 VIP 歌曲使用 **musicex** 封装（文件尾部署�
 | 系统 | Windows 10 / 11（64 位） |
 | Python | 3.8 及以上，**无需 pip install**（全部标准库） |
 | QQ 音乐客户端 | 已安装、**保持登录状态并正在运行**（ekey 只能从它的登录态换） |
-| ffmpeg | 已内置在 `bin/`（静态构建，含 libmp3lame / libvorbis / chromaprint） |
+| ffmpeg | 已内置在 `bin/`（静态构建，含 libmp3lame / libvorbis / chromaprint），**由 Git LFS 托管** |
 
+> `bin\*.exe` 单文件 160 MB+，走 Git LFS。克隆前先 `git lfs install`；
+> 如果 `bin/` 里是几行 `version https://git-lfs.github.com/spec/v1` 文本，执行 `git lfs pull` 补齐。
 > 如果哪天系统里装了 ffmpeg 并加入 PATH，`bin/` 目录可以整个删掉，工具会自己找到。
+
 
 ---
 

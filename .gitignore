@@ -1,6 +1,5 @@
-# ffmpeg 静态构建体积过大（单文件 >100MB，超出 GitHub 单文件上限），不入库
-# 需要时按 bin/README.md 自行放入
-bin/*.exe
+# bin/*.exe 由 Git LFS 托管（见 .gitattributes），单文件 170MB 走普通 git 会被拒
+# 克隆需先装 git-lfs：https://git-lfs.com  → git lfs install
 bin/*.dll
 bin/ffmpeg
 bin/ffprobe

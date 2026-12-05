@@ -1,26 +1,45 @@
 # bin/ —— ffmpeg 与 ffprobe
 
-仓库里**不包含**这两个可执行文件：带 libmp3lame / libvorbis / chromaprint 的静态构建
-单个就有 160 MB 以上，超过 GitHub 的单文件 100 MB 硬上限。
+这两个可执行文件由 **Git LFS** 托管（见仓库根目录 `.gitattributes`）：
 
-需要时按下面任一种方式补齐，放到本目录即可（文件名必须是 `ffmpeg.exe` / `ffprobe.exe`）：
+```
+bin/*.exe filter=lfs diff=lfs merge=lfs -text
+```
 
-## 方式一：复用自己的静态构建
+- `ffmpeg.exe`  ≈ 162 MB（静态构建，含 libmp3lame / libvorbis / chromaprint）
+- `ffprobe.exe` ≈ 162 MB
 
-把原来 `bin/` 里的 `ffmpeg.exe`、`ffprobe.exe` 直接拷回本目录。
+普通 git 单文件上限 100 MB，所以必须走 LFS。**克隆前先装 git-lfs**：
 
-## 方式二：下载预编译静态包（Windows 64 位）
+```bash
+# Windows: https://git-lfs.com 或 winget install GitHub.GitLFS
+git lfs install
+git clone https://github.com/jur10n/qqmusic-to-mp3-toolkit.git
+```
 
-推荐带 `libmp3lame`、`libvorbis`、`chromaprint` 的 full/full-shared 构建：
+## 克隆后如果 bin/ 里是几行文本
+
+说明 LFS 对象没拉下来（克隆时没装 git-lfs，或网络中断）。文件内容长得像：
+
+```
+version https://git-lfs.github.com/spec/v1
+oid sha256:3d65ab9c...
+size 170067968
+```
+
+补齐：
+
+```bash
+git lfs install
+git lfs pull
+```
+
+## 不想用 LFS 的替代方案
+
+只要 `ffmpeg` / `ffprobe` 在系统 PATH 里，`bin/` 目录可以整个删掉，脚本会自己找到：
 
 - gyan.dev（full 版）：<https://www.gyan.dev/ffmpeg/builds/>
 - BtbN（win64-gpl）：<https://github.com/BtbN/FFmpeg-Builds/releases>
-
-解压后在 `bin/` 子目录里找到 `ffmpeg.exe`、`ffprobe.exe`，拷进本项目 `bin/`。
-
-## 方式三：放进 PATH
-
-只要 `ffmpeg` / `ffprobe` 在系统 PATH 里，`bin/` 目录可以整个删掉，脚本会自己找到。
 
 ## 自检
 
